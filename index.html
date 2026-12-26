@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="The official website of Muhammad Ali Amrajea.">
+<title>Muhammad Ali Amrajea — Official Website</title>
+<style>
+:root {
+  color-scheme: dark;
+  --background: #101010;
+  --text: #ededed;
+  --muted: #999999;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  color: #101010;
+  background: #ededed;
+}
+
+.wrap {
+  width: min(760px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.navbar {
+  width: min(760px, calc(100% - 28px));
+  margin: 14px auto 0;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.navlinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.navlinks a {
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-decoration: none;
+}
+
+.navlinks a:hover {
+  color: var(--text);
+}
+
+.hero {
+  min-height: 78vh;
+  display: grid;
+  place-items: center;
+  padding: 64px 0;
+  text-align: center;
+}
+
+.hero-title {
+  max-width: 700px;
+  margin: 0 auto 34px;
+  font-size: clamp(1.55rem, 4vw, 2.6rem);
+  font-weight: normal;
+  line-height: 1.55;
+}
+
+.name-highlight {
+  font-weight: bold;
+}
+
+.hero-panel {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hero-panel a {
+  min-height: 76px;
+  padding: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: bold;
+}
+
+.hero-panel a:hover,
+.go-back:hover,
+.links a:hover {
+  background: var(--text);
+  color: var(--background);
+}
+
+section {
+  padding: 66px 0;
+  text-align: center;
+}
+
+.quick-section {
+  padding-top: 0;
+}
+
+.quick-name {
+  padding: 14px 10px;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: bold;
+}
+
+.pill-heading {
+  display: inline-block;
+  margin: 24px 0 18px;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+}
+
+.quick-copy {
+  max-width: 680px;
+  margin: 18px auto 30px;
+  font-size: clamp(1.1rem, 3vw, 1.55rem);
+  line-height: 1.65;
+}
+
+.skills {
+  max-width: 600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.skill {
+  min-height: 92px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.skill.html small {
+  font-size: 0.7rem;
+  font-weight: normal;
+}
+
+.go-back {
+  width: min(260px, 100%);
+  min-height: 54px;
+  margin: 14px auto 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.section-title {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  font-size: clamp(1.45rem, 4vw, 2.2rem);
+  line-height: 1.45;
+}
+
+.story {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.story p,
+.story ul {
+  color: #d2d2d2;
+  font-size: 0.91rem;
+  line-height: 1.9;
+}
+
+.story p {
+  margin: 0 auto 22px;
+}
+
+.story ul {
+  padding: 0;
+  list-style-position: inside;
+}
+
+.story li {
+  margin: 7px 0;
+}
+
+.story h3 {
+  margin: 44px auto 18px;
+  font-size: 1.15rem;
+}
+
+.story a {
+  text-underline-offset: 3px;
+}
+
+.project-note {
+  width: min(650px, 100%);
+  margin: 16px auto 0;
+  padding: 12px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.links {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.links a {
+  min-width: 130px;
+  padding: 10px 14px;
+  background: var(--surface);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+footer {
+  width: min(760px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 24px 0 36px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navlinks {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .hero {
+    min-height: 70vh;
+    padding: 48px 0;
+  }
+
+  .hero-panel,
+  .skills {
+    grid-template-columns: 1fr;
+  }
+
+  .skills {
+    max-width: 360px;
+  }
+
+  .skill {
+    min-height: 68px;
+  }
+
+  section {
+    padding: 52px 0;
+  }
+}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="#home">Muhammad Ali Amrajea</a>
+  <nav class="navlinks" aria-label="Main navigation">
+    <a href="#quick">Quick Introduction</a><a href="#journey">My Journey</a><a href="#projects">Projects</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap" id="home">
+ <div class="hero-inner enter">
+  <h1 class="hero-title display">Welcome To the<br>official website<br>of <span class="name-highlight">Muhammad Ali Amrajea</span></h1>
+
+  <div class="hero-panel">
+   <a class="quick" href="#quick">Quick Introduction</a>
+   <a class="journey" href="#journey">My Journey</a>
+   <a class="projects" href="#projects">Projects</a>
+  </div>
+ </div>
+</section>
+
+<section class="quick-section" id="quick">
+ <div class="wrap">
+  <div class="quick-name display">Muhammad Ali Amrajea</div>
+  <div class="pill-heading display">Quick Introduction</div>
+  <p class="quick-copy display">My name is Muhammad Ali Amrajea. I’m 14 years old, and I’m a programmer with experience in coding with:</p>
+  <div class="skills">
+
+   <div class="skill python">Python</div>
+   <div class="skill cpp"><span>C</span><span>C++</span></div>
+   <div class="skill html">HTML/CSS<br><small>(Markup Languages)</small></div>
+
+  </div>
+  <a class="go-back display" href="#home">Go Back</a>
+ </div>
+</section>
+
+<section id="journey">
+ <div class="wrap">
+  <h2 class="section-title display">My Journey in Libya as a Computer / Tech Enthusiast</h2>
+  <article class="story">
+   <p>Hello, my name is Muhammad Ali Amrajea, or Muhammad Amrajea.</p>
+   <p>I started learning how to code when I was 12 years old, using my old Realme C11 (2021) phone. It felt like discovering a completely new world!</p>
+   <p>I was already interested in computers, but my family wasn’t in a position to get me a computer at the time. That changed when I got my first laptop at 13 years old. It felt like magic to me.</p>
+   <p>Before getting my laptop, I mainly used HTML and CSS, along with a little Python.</p>
+   <p>After getting my first laptop (which is still my main laptop), I started learning more and more about Python, C++, JavaScript, and Go.</p>
+   <p>As of December 22, 2026, I’m coding with HTML, CSS, and Python, and sometimes C++.</p>
+   <p>I also discovered AI at the end of 2024. It has helped me a lot and saved me a good amount of time!</p>
+   <h3>Some Challenges Along the Way</h3>
+   <p><strong>1. Feeling Different at School:</strong> I have often felt like the “nerd” at school. Some people around me have misunderstood my interest in learning English, which has sometimes made it harder to feel accepted.</p>
+   <p><strong>2. Limited Learning Opportunities:</strong> I’m currently in middle school (Third Preparatory Year). The learning environment has not always given me enough room to explore subjects deeply, ask questions, or go beyond the basics. I continue learning independently and following my curiosity.</p>
+   <p><strong>3. Limited Local Opportunities:</strong> I live in Libya, where opportunities in computer science can be limited, especially when it comes to finding work after university. This has made me think carefully about my future and the opportunities I want to pursue.</p>
+   <h3>But There Is a Light at the End of the Tunnel!</h3>
+   <p>I started learning English more seriously and improved so much that I began talking with native speakers on Reddit!</p>
+   <p>I also started learning a little Russian because there are Russian speakers in my area, and I wanted to improve my ability to communicate with more people.</p>
+   <p>My dream university is Harvard.</p>
+   <p>I also started my own routine, <strong>The 17 Loops</strong>, which is designed to help me revisit and practise what I learn in an enjoyable way for a total of six hours a day.</p>
+   <p>I’m also developing a social media app called <strong>JarBead</strong>. JarBead is a free app that people can download and use. It includes a profile section, videos and reels, friends, public chats, and private chats.</p>
+   <p>I created this platform to help people in my community stay connected through a single app. Many adults have been using Facebook for years, while many teenagers mainly use TikTok or YouTube. JarBead is intended for schools, universities, and local communities.</p>
+   <p>For now, JarBead is closed-source. If the project grows, I plan to make parts of its source code available.</p>
+   <p>At the moment, I’m also working with limited computer hardware. For a while, I relied on a USB flash drive as my main storage, running Void Linux from it.</p>
+   <p>I have worked on other projects in the past, including projects under my old Oxyd1um GitHub account. These included <strong>Free-Browser</strong>, a browser project, and <strong>WeIRC</strong>, an IRC client designed for the web and Linux.</p>
+   <p>I eventually moved to a new account because I wanted a fresh place to continue sharing my work and ideas. My projects are available through my current account: <a href="https://github.com/Amrajea" target="_blank" rel="noopener noreferrer">github.com/Amrajea</a>.</p>
+  </article>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="wrap">
+  <h2 class="section-title display">Projects</h2>
+  <p class="project-note">Some of my projects may not be shown on GitHub because they are closed-source software.</p>
+  <div class="links">
+   <a href="https://github.com/Amrajea" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+   <a href="https://leetcode.com/u/Amrajea/" target="_blank" rel="noopener noreferrer">LeetCode Profile</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer>© 2026 Muhammad Ali Amrajea</footer>
+</body>
+</html>
